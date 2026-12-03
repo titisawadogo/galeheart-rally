@@ -1,0 +1,37 @@
+{
+  "name": "galeheart-rally",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Original sky-courier kart racing with a browser phone controller.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "cert": "node scripts/gen-cert.js",
+    "build:assets": "node scripts/course-data.mjs && node scripts/build-assets.cjs && python3 scripts/build-audio.py",
+    "test": "node --test \"core/*.test.mjs\" \"games/galeheart-rally/*.test.mjs\" \"tests/relay-session.test.mjs\"",
+    "test:unit": "npm test",
+    "test:browser": "node tests/browser-review.mjs",
+    "test:actions": "node tests/action-review.mjs",
+    "test:visual": "node tests/action-visual.mjs",
+    "test:multiplayer": "node tests/multiplayer-browser.mjs",
+    "build:effects": "python3 scripts/build-effects.py && node scripts/build-effects.mjs",
+    "test:upgrade": "node tests/upgrade-browser.mjs",
+    "evaluate:physics": "node tests/experiments/jolt-evaluation.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1",
+    "three": "^0.185.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0",
+    "jolt-physics": "1.1.2"
+  }
+}

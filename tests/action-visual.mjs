@@ -1,0 +1,15 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
+const out=process.env.ACTION_OUTPUT||'/tmp/galeheart-actions';await mkdir(out,{recursive:true});const browser=await chromium.launch({channel:'chrome',headless:true,args:['--autoplay-policy=no-user-gesture-required']});const ctx=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,height:900}}),p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
+try{
+ await p.goto('https://localhost:8444/games/galeheart-rally/?evidence=1');await p.waitForFunction(()=>window.__rally?.assets===8,null,{timeout:90000});await p.keyboard.press('Enter');
+ for(const id of ['lanternwind-harbor','sunforge-canyon','moonveil-gardens']){await p.locator(`[data-circuit="${id}"]`).click();await p.waitForTimeout(1800);await p.screenshot({path:out+'/'+id+'-overview.png'});}
+ await p.setViewportSize({width:390,height:844});await p.waitForTimeout(500);for(const selector of ['#start','[data-circuit="lanternwind-harbor"]','[data-circuit="sunforge-canyon"]','[data-circuit="moonveil-gardens"]']){const b=await p.locator(selector).boundingBox();assert.ok(b&&b.x>=0&&b.y>=0&&b.x+b.width<=391&&b.y+b.height<=845,selector+' fits');}await p.screenshot({path:out+'/circuits-mobile.png'});
+ await p.setViewportSize({width:1440,height:900});await p.keyboard.press('Enter');await p.waitForFunction(()=>__rally.race.state==='racing');
+ for(const item of ['anchor','spark','needle','tailwind','echo','tempest','aegis','vortex','pulse']){await p.evaluate(item=>{const r=__rally.race.player;r.item=item;r.roulette=0;r.spin=0;r.falling=null;r.rescue=0;r.invulnerable=0;r.shield=0;r.vortex=0;r.echo=0;r.boost=0;},item);await p.waitForTimeout(80);await p.keyboard.press('Space');await p.waitForTimeout(110);assert.equal(await p.evaluate(()=>__rally.race.player.item),null);await p.screenshot({path:out+'/power-'+item+'.png'});}
+ // Position fixture: physics and recovery proceed normally from this exposed edge.
+ await p.evaluate(()=>{const race=__rally.race,r=race.player,c=race.course,s=(c.open[0][0]+.01)*c.length,q=c.surface(s,c.roadHalf+1);Object.assign(r,{x:q.x,y:q.y,z:q.z,s,progress:s,lateral:c.roadHalf+1,heading:q.heading,safeProgress:s-5,speed:25,spin:0,echo:0,shield:0,vortex:0,invulnerable:0,gliding:false,jump:null,falling:null,rescue:0});});
+ await p.waitForFunction(()=>!!__rally.race.player.falling);await p.waitForTimeout(650);await p.screenshot({path:out+'/fall-close.png'});await p.waitForFunction(()=>__rally.race.player.rescue>0);await p.waitForTimeout(250);await p.screenshot({path:out+'/rescue-close.png'});await p.waitForFunction(()=>!__rally.race.player.falling&&__rally.race.player.rescue===0);assert.ok(await p.evaluate(()=>Math.abs(__rally.race.player.lateral)<.5));
+ console.log('PASS circuit previews, 390px menu bounds, nine power actions. Metrics:',await p.evaluate(()=>__rally.metrics));assert.deepEqual(errors,[]);
+}finally{await browser.close();}

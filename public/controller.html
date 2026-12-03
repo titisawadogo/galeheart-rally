@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="description" content="Galeheart Rally, an original sky-courier racing game with a browser phone controller."><meta name="theme-color" content="#111412" />
+<title>Galeheart Rally / Controller</title>
+<link rel="stylesheet" href="/kart-gamepad.css" />
+<link rel="icon" href="/favicon.svg"></head>
+<body>
+<div id="controller-frame">
+<section id="kart-controls" aria-label="Racing controller">
+  <header id="kart-toolbar">
+    <div class="pad-brand"><span class="brand-mark" aria-hidden="true">╱╱</span><div>Galeheart <strong id="pad-player" hidden></strong><span id="pad-status" role="status">Connecting…</span></div></div>
+    <div hidden class="pad-modes" role="group" aria-label="Steering mode">
+      <button id="mode-gamepad" aria-pressed="true">Gamepad</button>
+      <button id="mode-motion" aria-pressed="false">Motion</button>
+    </div>
+  </header>
+  <main id="gamepad-surface" hidden>
+    <div class="pad-shoulders">
+      <button data-pad-action="home" aria-label="Return to game launcher">⌂ <span>Home</span></button>
+      <button id="motion-recenter" data-pad-action="recentre" hidden>↺ <span>Recenter</span></button>
+      <button data-pad-action="pause" aria-label="Pause or resume race">Ⅱ <span>Pause</span></button>
+    </div>
+    <div class="pad-playfield">
+      <div class="pad-steering">
+        <div id="pad-stick" role="slider" tabindex="0" aria-label="Steering" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+          <span class="stick-axis axis-x"></span><span class="stick-axis axis-y"></span><span id="pad-stick-thumb"></span>
+        </div>
+        <div id="pad-motion" hidden>
+          <div id="pad-motion-ring" aria-hidden="true"><span class="motion-line"></span><span class="motion-center">＋</span></div>
+          <div class="motion-nav" role="group" aria-label="Choose driver or lap count">
+            <button data-pad-nav="left" aria-label="Choose left"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5" transform="rotate(180 10 10)" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button data-pad-nav="up" aria-label="Choose up"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5" transform="rotate(270 10 10)" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button data-pad-nav="down" aria-label="Choose down"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5" transform="rotate(90 10 10)" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button data-pad-nav="right" aria-label="Choose right"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5" transform="rotate(0 10 10)" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+        </div>
+        <span id="steer-caption" class="pad-caption">Steer / choose</span>
+      </div>
+      <div class="pad-center"><span id="control-mode-label">Thumbstick</span><span id="pad-message" role="status">Select a driver on your computer</span></div>
+      <div class="pad-actions" aria-label="Driving buttons">
+        <button class="pad-button pad-drift" data-pad-button="A" aria-label="Y: hold to drift"><b>Y</b><span>Drift</span></button>
+        <button class="pad-button pad-item" data-pad-button="right" aria-label="X: use power"><b>X</b><span>Power</span></button>
+        <button class="pad-button pad-brake" data-pad-button="1" aria-label="B: brake, reverse or go back"><b>B</b><span>Brake / back</span></button>
+        <button class="pad-button pad-gas" data-pad-button="2" aria-label="A: accelerate or confirm"><b>A</b><span>Gas / OK</span></button>
+      </div>
+    </div>
+    <p id="pad-footer" class="pad-footer">Hold A to accelerate / Hold Y while turning to drift</p>
+  </main>
+</section>
+<section id="gate" aria-labelledby="gate-title">
+  <div class="gate-content">
+    
+    <h1 id="gate-title">Ready to race?</h1>
+    <p id="gate-description">Hold your phone sideways with the thumbstick on your left.</p>
+    <button id="enable-gamepad"><span><b>Open gamepad</b><small>Steer with your left thumb. Hold A for gas.</small></span></button>
+    <button id="enable" hidden><span><b>Enable motion</b><small>Tilt to steer. Keep the same buttons.</small></span></button>
+    <p id="gate-error" role="alert" hidden></p>
+    <p class="gate-note">Keep this page open while you play.</p>
+  </div>
+</section>
+<details id="sheet"><summary>Connection details</summary><p id="net">Connecting…</p><button id="edit-player-name" type="button">Change player name</button><p id="rates"></p><div id="diag" hidden><b id="diag-title"></b><p id="diag-body"></p><pre id="diag-dump"></pre></div></details>
+</div>
+<section id="join-gate" aria-labelledby="join-title">
+  <form id="join-form" class="join-content">
+    <h1 id="join-title">Your name on the grid.</h1>
+    <p id="join-slot" role="status">Connecting to the race…</p>
+    <label for="player-name">Player name</label>
+    <input id="player-name" name="playerName" type="text" maxlength="32" autocomplete="nickname" autocapitalize="words" spellcheck="false" placeholder="e.g. Alex" required aria-describedby="name-hint name-error">
+    <p id="name-hint">Up to 16 characters. Your friends will see this name.</p>
+    <p id="name-error" role="alert" hidden></p>
+    <button id="join-player" type="submit" disabled>Join race</button>
+  </form>
+</section>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/kart-gamepad.js"></script>
+<script src="/controller.js"></script>
+</body>
+</html>

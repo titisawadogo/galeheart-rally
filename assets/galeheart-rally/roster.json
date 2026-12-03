@@ -1,0 +1,98 @@
+[
+  {
+    "id": "veya",
+    "name": "Veya",
+    "role": "Storm courier",
+    "kart": "Gusthopper",
+    "color": "#28a9a4",
+    "accent": "#e9ad57",
+    "skin": "#a56a46",
+    "hair": "#d3d9d0",
+    "style": 0,
+    "skill": 0.96
+  },
+  {
+    "id": "orro",
+    "name": "Orro",
+    "role": "Beacon mechanic",
+    "kart": "Beacon Runner",
+    "color": "#d87941",
+    "accent": "#e8d7a0",
+    "skin": "#714934",
+    "hair": "#363533",
+    "style": 1,
+    "skill": 0.94
+  },
+  {
+    "id": "nessa",
+    "name": "Nessa",
+    "role": "Garden scout",
+    "kart": "Fernwing",
+    "color": "#76984d",
+    "accent": "#f3d685",
+    "skin": "#c58c65",
+    "hair": "#244738",
+    "style": 2,
+    "skill": 0.93
+  },
+  {
+    "id": "cael",
+    "name": "Cael",
+    "role": "Cloud navigator",
+    "kart": "Cloudneedle",
+    "color": "#6e83b6",
+    "accent": "#dbdbe7",
+    "skin": "#cf9e7a",
+    "hair": "#2b3449",
+    "style": 3,
+    "skill": 0.99
+  },
+  {
+    "id": "lumi",
+    "name": "Lumi",
+    "role": "Night messenger",
+    "kart": "Moonwake",
+    "color": "#a977ae",
+    "accent": "#e6be80",
+    "skin": "#815b4d",
+    "hair": "#e1c5de",
+    "style": 4,
+    "skill": 0.92
+  },
+  {
+    "id": "brin",
+    "name": "Brin",
+    "role": "Bridge keeper",
+    "kart": "Tetherback",
+    "color": "#b39a64",
+    "accent": "#c9ded7",
+    "skin": "#ae7653",
+    "hair": "#584532",
+    "style": 5,
+    "skill": 1.01
+  },
+  {
+    "id": "suri",
+    "name": "Suri",
+    "role": "Wind archivist",
+    "kart": "Paper Comet",
+    "color": "#df9a92",
+    "accent": "#f1ddc5",
+    "skin": "#ce9b77",
+    "hair": "#793e3a",
+    "style": 6,
+    "skill": 0.97
+  },
+  {
+    "id": "tavi",
+    "name": "Tavi",
+    "role": "Rooftop explorer",
+    "kart": "Copper Finch",
+    "color": "#c9b44c",
+    "accent": "#8bc5ca",
+    "skin": "#875338",
+    "hair": "#253e45",
+    "style": 7,
+    "skill": 0.91
+  }
+]

@@ -1,0 +1,122 @@
+/* Hallmark · theme: brand · shape: app screen · scope: app · redesign: restyle · v2.0.0 */
+/* Critique: muted olive controls were hard to read and visually disconnected from the harbor. */
+/* Hallmark · waive 39b · .pad-button and #gate button are touch controls for sustained driving and explicit steering-mode selection · large thumb targets and descriptive connection choices prevent accidental input during play. */
+:root { --font-body:'Avenir Next',Avenir,'Trebuchet MS',sans-serif; color-scheme:dark; --accent:#f4bd70; --ink:#fff3d8; --muted:#c0d0cb; --pad-color-0:#183f45;--pad-color-1:#58716e;--pad-color-2:#15383e;--pad-color-3:#cad9d3;--pad-color-4:#eee9db;--pad-color-5:#28372f;--pad-color-6:#54736f;--pad-color-7:#204143;--pad-color-8:#e3e7d8;--pad-color-9:#244e53;--pad-color-10:#14383e;--pad-color-11:#5d7771;--pad-color-12:#20464c;--pad-color-13:#70928b;--pad-color-14:#739d96;--pad-color-15:#315f60;--pad-color-16:#a1bfb5;--pad-color-17:#0008;--pad-color-18:#ffffff25;--pad-color-19:#bfcec7;--pad-color-20:#b6cbc4;--pad-color-21:#cbdad4;--pad-color-22:#72928a;--pad-color-23:#2b565a;--pad-color-24:#080d07;--pad-color-25:#ffffff13;--pad-color-26:#ffd2a0;--pad-color-27:#356764;--pad-color-28:#e0a65e;--pad-color-29:#b0c8bf;--pad-color-30:#8aa79b;--pad-color-31:#63837c;--pad-color-32:#547970;--pad-color-33:#c0d5c9;--pad-color-34:#607d72;--pad-color-35:#214b50;--pad-color-36:#d2e0d8;--pad-color-37:#183f45f5;--pad-color-38:#d0ded5;--pad-color-39:#678f81;--pad-color-40:#d6e5da;--pad-color-41:#302416;--pad-color-42:#5c442b;--pad-color-43:#b5cec2;--pad-color-44:#ffc8ae;--pad-color-45:#b1c9bd;--pad-color-46:#d1e0d7;--pad-color-47:#14373e;--pad-color-48:#6e9284;}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; -webkit-user-select:none!important; user-select:none!important; -webkit-touch-callout:none!important; -webkit-user-drag:none; }
+[hidden],.hide { display:none!important; }
+html,body { margin:0; width:100%; height:100%; overflow-x:clip;overflow-y:clip; overscroll-behavior:none; touch-action:none; background:var(--pad-color-0); color:var(--ink); font:500 16px/1.4 var(--font-body); }
+button { font:inherit; color:inherit; padding:0; border:0; background:none; touch-action:none; cursor:pointer; }
+#kart-toolbar { position:fixed; z-index:40; top:max(10px,env(safe-area-inset-top)); left:max(22px,env(safe-area-inset-left)); right:max(22px,env(safe-area-inset-right)); display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.pad-brand { display:flex; align-items:center; gap:12px; font-size:17px; font-weight:850; letter-spacing:-.3px; }
+.brand-mark { color:var(--accent); letter-spacing:-13px; width:26px; font-size:31px; padding-right:8px; }
+.pad-brand div>span { display:block; font-size:9px; font-weight:500; letter-spacing:.15px; color:var(--muted); margin-top:4px; }
+
+.pad-modes { display:flex; gap:4px; padding:4px; border:1px solid var(--pad-color-1); border-radius:10px; background:var(--pad-color-2); }
+.pad-modes button { min-height:36px; padding:0 16px; border-radius:7px; font-size:11px; font-weight:650; color:var(--pad-color-3); transition:background .15s,color .15s; }
+.pad-modes button[aria-pressed="true"] { background:var(--pad-color-4); color:var(--pad-color-5); }
+#gamepad-surface { position:fixed; inset:0; display:flex; flex-direction:column; gap:4px; padding:max(64px,calc(env(safe-area-inset-top) + 52px)) max(24px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left)); }
+.pad-shoulders { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.pad-shoulders button { min-width:100px; min-height:36px; padding:4px 12px; border:1px solid var(--pad-color-6); background:var(--pad-color-7); border-radius:12px 12px 5px 5px; font-size:16px; color:var(--pad-color-8); }
+.pad-shoulders button span { font-size:10px; margin-left:8px; }
+.pad-playfield { display:flex; flex:1; min-height:0; align-items:center; justify-content:space-between; gap:16px; }
+.pad-steering { display:flex; flex-direction:column; align-items:center; gap:12px; }
+#pad-stick { position:relative; width:clamp(130px,43vmin,200px); height:clamp(130px,43vmin,200px); flex:none; border:1px solid var(--pad-color-6); border-radius:50%; background:radial-gradient(circle,var(--pad-color-9) 0 43%,var(--pad-color-10) 44% 68%,var(--pad-color-11) 69% 70%,var(--pad-color-12) 71%); }
+.stick-axis { position:absolute; background:var(--pad-color-13); opacity:.45; pointer-events:none; }
+.axis-x { left:11%; top:50%; width:78%; height:1px; }
+.axis-y { top:11%; left:50%; height:78%; width:1px; }
+#pad-stick-thumb { position:absolute; left:30%; top:30%; width:40%; height:40%; border-radius:50%; background:radial-gradient(circle at 40% 32%,var(--pad-color-14),var(--pad-color-15) 75%); border:1px solid var(--pad-color-16); box-shadow:0 6px 14px var(--pad-color-17),inset 0 1px 2px var(--pad-color-18); transition:transform .09s ease-out; pointer-events:none; }
+#pad-stick.held #pad-stick-thumb { transition:none; border-color:var(--accent); }
+.pad-caption { color:var(--pad-color-19); font-size:8px; font-weight:650; letter-spacing:0; }
+.pad-center { max-width:150px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; }
+#control-mode-label { color:var(--pad-color-20); letter-spacing:0; font-size:8px; }
+#pad-message { color:var(--pad-color-21); font-size:10px; line-height:1.6; }
+.pad-actions { position:relative; width:clamp(220px,60vmin,292px); height:clamp(180px,53vmin,245px); flex:none; }
+.pad-button { position:absolute; width:35%; height:40%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border-radius:50%; border:1px solid var(--pad-color-22); background:var(--pad-color-23); box-shadow:0 5px 0 var(--pad-color-24),inset 0 1px 0 var(--pad-color-25); }
+.pad-button b { font-size:clamp(24px,6.5vmin,33px); line-height:1; font-weight:650; }
+.pad-button span { font-size:7.5px; font-weight:650; letter-spacing:0; white-space:nowrap; }
+.pad-drift { left:33%; top:0; }
+.pad-item { left:0; top:28%; }
+.pad-brake { right:0; top:28%; }
+.pad-gas { left:33%; bottom:0; background:var(--accent); border-color:var(--pad-color-26); color:var(--pad-color-5); }
+.pad-button.held { transform:translateY(4px); box-shadow:0 1px 0 var(--pad-color-24); background:var(--pad-color-27); border-color:var(--accent); }
+.pad-gas.held { background:var(--pad-color-28); }
+.pad-footer { color:var(--pad-color-29); margin:0; font-size:9px; text-align:center; }
+#gamepad-surface[inert] { opacity:.4; }
+#pad-motion { display:flex; flex-direction:column; align-items:center; gap:12px; }
+#pad-motion-ring { --bank:0deg; position:relative; width:clamp(116px,34vh,164px); height:clamp(116px,34vh,164px); border:1px solid var(--pad-color-30); border-radius:50%; background:radial-gradient(circle,transparent 63%,var(--pad-color-31) 64% 65%,transparent 66%); }
+#pad-motion-ring::before { content:''; position:absolute; inset:15%; border:1px dashed var(--pad-color-32); border-radius:50%; }
+.motion-line { position:absolute; left:12%; top:50%; width:76%; height:2px; background:var(--accent); transform:rotate(var(--bank)); transition:transform .08s linear; }
+.motion-line::after { content:''; position:absolute; width:8px; height:8px; border:1px solid var(--accent); background:var(--pad-color-0); border-radius:50%; left:calc(50% - 4px); top:-3px; }
+.motion-center { position:absolute; left:50%; top:12%; transform:translateX(-50%); font-size:12px; color:var(--pad-color-33); }
+.motion-nav { display:flex; gap:4px; }
+.motion-nav button { border:1px solid var(--pad-color-34); border-radius:6px; width:35px; height:30px; background:var(--pad-color-35); color:var(--pad-color-36); font-size:16px; }
+#gate { position:fixed; inset:0; z-index:30; display:grid; place-items:center; padding:80px 24px 16px; background:var(--pad-color-37); }
+.gate-content { width:min(100%,410px); }
+.gate-kicker { margin:0 0 16px; font-size:9px; font-weight:600; letter-spacing:0; color:var(--accent); }
+#gate h1 { margin:0; font-size:30px; letter-spacing:-1px; line-height:1.1; }
+#gate-description { color:var(--pad-color-38); font-size:12px; line-height:1.6; margin:12px 0 20px; }
+#gate button { display:flex; justify-content:space-between; align-items:center; text-align:left; width:100%; min-height:65px; padding:12px 16px; border:1px solid var(--pad-color-39); border-radius:7px; background:var(--pad-color-23); margin-top:8px; }
+#gate button>b,#gate button>span:last-child { font-size:22px; }
+#gate button b { font-size:15px; font-weight:650; }
+#gate button small { display:block; font-size:10px; color:var(--pad-color-40); margin-top:4px; }
+#gate #enable-gamepad { background:var(--accent); border-color:var(--accent); color:var(--pad-color-41); }
+#enable-gamepad small { color:var(--pad-color-42)!important; }
+#gate button:disabled { opacity:.4; }
+.gate-note { font-size:10px; color:var(--pad-color-43); margin:16px 0 0; }
+#gate-error { color:var(--pad-color-44); font-size:11px; }
+#sheet { position:fixed; z-index:50; bottom:8px; right:10px; max-width:min(380px,95vw); font-size:10px; color:var(--pad-color-45); }
+#sheet>summary { cursor:pointer; padding:4px; }
+#sheet[open] { color:var(--pad-color-46); background:var(--pad-color-47); border:1px solid var(--pad-color-48); padding:16px; border-radius:8px; max-height:65vh; overflow:auto; }
+#sheet pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:9px; }
+button:focus-visible,#pad-stick:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+@media(max-height:375px), (orientation:portrait) and (max-width:375px) { #gamepad-surface { padding-top:56px; } .pad-shoulders button { min-height:30px; } .pad-actions { width:220px; height:178px; } #pad-stick { width:143px; height:143px; } #pad-motion-ring { width:112px; height:112px; } .pad-steering { gap:8px; } #pad-motion { gap:8px; } #gate { padding-top:64px; } .gate-content { width:min(100%,500px); } #gate h1 { font-size:23px; } #gate-description { margin:8px 0 8px; font-size:11px; } #gate button { min-height:54px; padding:8px 16px; } .gate-kicker,.gate-note { display:none; } }
+@media(prefers-reduced-motion:reduce) { * { transition:none!important; animation:none!important; } }
+
+.pad-caption,#control-mode-label{font-size:11px}.pad-button span{font-size:10px}.pad-footer{font-size:10px}.pad-brand{font-weight:750}.brand-mark{display:none}.pad-shoulders button{border-radius:5px}.pad-modes{border-radius:5px}.pad-modes button{border-radius:3px}
+
+html,body{overflow-x:clip}button:focus-visible,#pad-stick:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.pad-button span,.pad-footer,#pad-message{font-size:11px}.pad-caption,#control-mode-label{font-size:11px}
+button:active{filter:brightness(.92)}
+/* Hallmark · dismissed 49 · controller connection buttons intentionally contain a title and a separate explanatory line; all tested phone widths fit. */
+/* Hallmark · answered F4 · gamepad is the primary connection action; the motion choice uses an outlined surface. */
+#gate h1{text-wrap:balance}#gate #enable{background:transparent}
+
+:root{--player-1:#f4bd70;--player-2:#9de3dc;--player-3:#e6b9cf;--player-4:#bbd394}
+body{--player-color:var(--player-1)}body[data-player='2']{--player-color:var(--player-2)}body[data-player='3']{--player-color:var(--player-3)}body[data-player='4']{--player-color:var(--player-4)}
+#pad-player{display:inline-block;margin-left:8px;padding:4px 8px;border:1px solid var(--player-color);border-radius:3px;color:var(--player-color);font-size:13px;white-space:nowrap}
+.pad-brand div>span,#gate button small,.gate-note{font-size:11px;letter-spacing:0}
+#sheet,#sheet pre{font-size:11px}
+
+#join-gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:var(--pad-color-0)}
+.join-content{width:min(100%,440px)}
+.join-content h1{margin:0 0 8px;font-size:30px;line-height:1.1;letter-spacing:-1px;overflow-wrap:break-word;min-width:0}
+#join-slot{font-size:13px;color:var(--player-color);margin:0 0 24px}
+.join-content label{display:block;font-size:13px;margin-bottom:8px}
+#player-name{display:block;width:100%;min-height:48px;border:1px solid var(--muted);border-radius:3px;padding:12px;background:var(--pad-color-10);color:var(--ink);font:500 16px/1.4 var(--font-body);user-select:text!important;-webkit-user-select:text!important;-webkit-touch-callout:default!important;touch-action:manipulation}
+#player-name:focus-visible{outline:3px solid var(--player-color);outline-offset:3px}
+#name-hint,#name-error{font-size:12px;line-height:1.4;margin:8px 0 16px;color:var(--muted)}
+#name-error{color:var(--pad-color-44)}
+#join-player{display:block;width:100%;min-height:48px;padding:12px 16px;border-radius:3px;background:var(--accent);color:var(--pad-color-5);font-weight:700}
+#join-player:disabled{opacity:.5;cursor:wait}#join-player:hover:enabled{background:var(--ink)}
+#edit-player-name{display:block;padding:8px 0;color:var(--player-color);text-decoration:underline}
+#pad-player{max-width:230px;overflow:clip;text-overflow:ellipsis;vertical-align:middle}
+@media(orientation:landscape) and (max-height:400px){.join-content h1{font-size:25px}#join-slot{margin-bottom:12px}#name-hint{margin-bottom:12px}}
+
+.pad-brand{min-width:0;flex:1}.pad-brand>div{min-width:0}.pad-modes{flex:none}
+/* Connection details has its own bottom strip, below driving instructions. */
+#gamepad-surface{padding-bottom:max(32px,calc(env(safe-area-inset-bottom) + 24px))}
+
+#controller-frame { position:fixed; inset:0; }
+@media (orientation:portrait) {
+  /* Keep the driving surface landscape even when the OS locks the viewport. */
+  #controller-frame {
+    inset:0 auto auto 0;
+    width:100vh;
+    width:100dvh;
+    height:100vw;
+    transform-origin:top left;
+    transform:translateX(100vw) rotate(90deg);
+  }
+  #kart-toolbar { left:max(22px,env(safe-area-inset-top)); }
+  #gamepad-surface { padding-left:max(24px,env(safe-area-inset-top)); padding-right:max(24px,env(safe-area-inset-bottom)); }
+  #sheet { max-width:min(380px,90dvh); }
+}

@@ -1,0 +1,48 @@
+{
+  "project": "Galeheart Rally",
+  "authoring": "Blender exports with locally authored game geometry and the credited CC0 assets below.",
+  "blender": "5.3.0",
+  "models": [
+    "veya.glb",
+    "orro.glb",
+    "nessa.glb",
+    "cael.glb",
+    "lumi.glb",
+    "brin.glb",
+    "suri.glb",
+    "tavi.glb",
+    "lanternwind-harbor.glb",
+    "powers.glb",
+    "harbor-quay.glb"
+  ],
+  "external_models": true,
+  "external_textures": true,
+  "credits": [
+    {
+      "artist": "Kay Lousberg",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "revision": "672074b73ba276876a19e8816ecdc5241817ab47",
+      "license": "CC0-1.0",
+      "use": "Rest meshes and palette adapted for seated riders with local rigs and courier gear. Rogue: Veya. Hooded Rogue: Cael. Barbarian: Orro and Tavi. Mage: Nessa and Lumi. Knight: Brin and Suri."
+    },
+    {
+      "artist": "Kenney",
+      "source": "https://opengameart.org/content/pirate-kit",
+      "revision": "2.1",
+      "license": "CC0-1.0",
+      "use": "Ship Large, Ship Medium, dock platform, crate, barrel and shared color atlas for harbor berths."
+    },
+    {
+      "artist": "PamNawi",
+      "source": "https://opengameart.org/content/handpainted-stone-tile-textures",
+      "license": "CC0-1.0",
+      "use": "Handpainted Stone Tile Textures, resized to 512 px and converted to JPEG for road paving."
+    },
+    {
+      "artist": "Greg Zaal / Poly Haven",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+      "use": "Sky crop graded for all three circuits."
+    }
+  ]
+}
